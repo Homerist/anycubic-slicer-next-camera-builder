@@ -40,3 +40,15 @@ Dieses Skript verknüpft lediglich bestehende Open-Source-Projekte zu einem auto
 1. Skript ausführbar machen:
    ```bash
    chmod +x build-anycubic-cam.sh
+2. Skript ausführen (Standard-Arbeitsverzeichnis: ~/anycubic-build):
+   ./build-anycubic-cam.sh
+
+3. Optional mit eigenem Arbeitsverzeichnis starten:
+   ANYCUBIC_BUILD_DIR=/pfad/zum/wunschordner ./build-anycubic-cam.sh
+
+Das fertige AppImage liegt anschließend unter `<BASE_DIR>/repo/AnycubicSlicerNext-Camera.AppImage` und kann direkt über **Gear Lever** eingebunden und verwaltet werden.
+
+## Hinweise & Lizenzen
+
+- Dieses Repository enthält **keine Binärdateien** und **keinen fremden Quellcode**.
+- Alle genannten Komponenten verbleiben unter den jeweiligen Lizenzen ihrer Autoren und werden zur Laufzeit aus ihren eigenen Repositories bezogen.
