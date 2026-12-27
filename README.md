@@ -40,3 +40,15 @@ This script simply connects existing open-source projects into an automated work
 1. Make the script executable:
    ```bash
    chmod +x build-anycubic-cam.sh
+2. Run the script (default working directory: ~/anycubic-build):
+   ./build-anycubic-cam.sh
+
+3. Optionally specify a custom working directory:
+   ANYCUBIC_BUILD_DIR=/path/to/your/build-dir ./build-anycubic-cam.sh
+
+The finished AppImage will be located at `<BASE_DIR>/repo/AnycubicSlicerNext-Camera.AppImage` and can be directly integrated and managed via **Gear Lever**.
+
+## Notes & Licenses
+
+- This repository contains **no binaries** and **no third-party source code**.
+- All referenced components remain under the respective licenses of their authors and are fetched from their own repositories at runtime.
