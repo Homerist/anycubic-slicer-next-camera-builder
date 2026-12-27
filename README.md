@@ -1,41 +1,42 @@
-# Anycubic Slicer Next (Kamera) – AppImage Builder
+# Anycubic Slicer Next (Camera) – AppImage Builder
 
-Ein schlankes Bash-Skript für Linux (getestet unter Fedora), das automatisch ein eigenständiges **Anycubic Slicer Next AppImage mit integrierter Live-Kamera-Unterstützung** baut.
+🇬🇧 **English** | 🇩🇪 [Deutsch](README.de.md)
 
-Durch das Umbenennen der internen `.desktop`-Datei wird das Kamera-AppImage von **Gear Lever** als eigenständige Anwendung erkannt und überschreibt das reguläre Original-AppImage nicht.
+A lightweight Bash script for Linux (tested on Fedora) that automatically builds a standalone **Anycubic Slicer Next AppImage with integrated live camera support**.
 
-## Danksagung & verwendete Projekte
+By renaming the internal `.desktop` file, **Gear Lever** recognizes the camera-enabled build as a separate application and does not overwrite the regular original AppImage.
 
-- **Anycubic Slicer Next Packages** – [thecalamityjoe87/anycubic-slicer-next-packages](https://github.com/thecalamityjoe87/anycubic-slicer-next-packages)
-- **Anycubic Linux Camera** – [stighelge/anycubic-linux-camera](https://github.com/stighelge/anycubic-linux-camera)
-- **appimagetool** – [AppImage/appimagetool](https://github.com/AppImage/appimagetool)
-- **Gear Lever** – [mijorus/gearlever](https://github.com/mijorus/gearlever)
+## Credits & Upstream Projects
 
-## Was das Skript macht
+This script simply connects existing open-source projects into an automated workflow. Huge thanks to the respective developers:
 
-1. Klont bzw. aktualisiert das Community-Build-Repository und baut das reguläre AppImage.
-2. Klont bzw. prüft das Kamera-Addon auf Updates und kompiliert es neu (`git pull && make`).
-3. Entpackt das frisch gebaute Basis-AppImage.
-4. Integriert die Kamera-Dateien in `squashfs-root/camera-helper/`.
-5. Patched `AppRun`, sodass `bridge.py` und `LD_PRELOAD` beim Start automatisch geladen werden.
-6. Benennt die interne `.desktop`-Datei in `AnycubicSlicerCamera.desktop` um (`Name=Anycubic Slicer Next (Kamera)`).
-7. Packt alles mit `appimagetool` zu `AnycubicSlicerNext-Camera.AppImage`.
+- **Anycubic Slicer Next Packages** – [thecalamityjoe87/anycubic-slicer-next-packages](https://github.com/thecalamityjoe87/anycubic-slicer-next-packages)  
+  Provides the automated build script for the standard Anycubic Slicer Next AppImage on Linux.
+- **Anycubic Linux Camera** – [stighelge/anycubic-linux-camera](https://github.com/stighelge/anycubic-linux-camera)  
+  Supplies the camera add-on driver and bridge (`camera.so`, `agora.js`, `camera/bridge.py`) for live camera integration.
+- **appimagetool** – [AppImage/appimagetool](https://github.com/AppImage/appimagetool)  
+  Used to repack the modified `squashfs-root` directory into a standalone AppImage.
+- **Gear Lever** – [mijorus/gearlever](https://github.com/mijorus/gearlever)  
+  Recommended AppImage manager for cleanly integrating both versions side by side.
 
-## Voraussetzungen
+## What the Script Does
+
+1. Clones or updates the community build repository (`thecalamityjoe87/anycubic-slicer-next-packages`) and builds the standard AppImage.
+2. Clones or checks the camera add-on (`stighelge/anycubic-linux-camera`) for updates and recompiles it (`git pull && make`).
+3. Extracts the freshly built base AppImage.
+4. Integrates the camera helper files into `squashfs-root/camera-helper/`.
+5. Patches `AppRun` so `bridge.py` and `LD_PRELOAD` are automatically loaded at startup.
+6. Renames the internal `.desktop` file to `AnycubicSlicerCamera.desktop` (`Name=Anycubic Slicer Next (Camera)`).
+7. Repacks everything with `appimagetool` into `AnycubicSlicerNext-Camera.AppImage`.
+
+## Prerequisites
 
 - Linux (x86_64)
 - `git`, `wget`, `python3`, `make`
-- Google Chrome / Chromium (wird von `bridge.py` zur Laufzeit genutzt)
+- Google Chrome / Chromium (used by `bridge.py` at runtime)
 
-## Nutzung
+## Usage
 
-1. Skript ausführbar machen: `chmod +x build-anycubic-cam.sh`
-2. Skript ausführen (Standard: `~/anycubic-build`): `./build-anycubic-cam.sh`
-3. Mit eigenem Arbeitsverzeichnis starten: `ANYCUBIC_BUILD_DIR=/daten/anycubic-build ./build-anycubic-cam.sh`
-
-Das fertige AppImage liegt anschließend unter `<BASE_DIR>/repo/AnycubicSlicerNext-Camera.AppImage` und kann direkt über **Gear Lever** eingebunden werden.
-
-## Hinweise & Lizenzen
-
-- Dieses Repository enthält **keine Binärdateien** und **keinen fremden Quellcode**.
-- Alle genannten Komponenten verbleiben unter den jeweiligen Lizenzen ihrer Autoren.
+1. Make the script executable:
+   ```bash
+   chmod +x build-anycubic-cam.sh
